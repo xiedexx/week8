@@ -1,0 +1,29 @@
+//! Liquidity Vault — учебный DeFi-vault на Solana.
+//!
+//! Неделя 8: каркас. Программа сама владеет деньгами через PDA:
+//! настройки vault, share-токен, хранилище токенов и карточка пользователя.
+
+use anchor_lang::prelude::*;
+
+pub mod instructions;
+pub mod state;
+
+pub use instructions::*;
+pub use state::*;
+
+declare_id!("BcLsoNotWG4fGDxi9p2tPFYT7evB1FZVKjCWpTfyaBbQ");
+
+#[program]
+pub mod liquidity_vault {
+    use super::*;
+
+    /// Один раз создаёт настройки vault, share-токен и хранилище токенов.
+    pub fn initialize_vault(ctx: Context<InitializeVault>) -> Result<()> {
+        instructions::initialize_vault::handler(ctx)
+    }
+
+    /// Пользователь создаёт свою карточку («открывает позицию»).
+    pub fn create_user_card(ctx: Context<CreateUserCard>) -> Result<()> {
+        instructions::create_user_card::handler(ctx)
+    }
+}
